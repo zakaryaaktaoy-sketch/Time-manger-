@@ -30,9 +30,9 @@ void main() {
 
   testWidgets('long press and drag in the day view', (tester) async {
     await open(tester, const Size(360, 800));
-    final g = await tester.startGesture(tester.getCenter(find.text('05:00')));
+    final g = await tester.startGesture(tester.getCenter(find.text('05:00').first));
     await tester.pump(const Duration(milliseconds: 700));
-    await g.moveTo(tester.getCenter(find.text('07:00')));
+    await g.moveTo(tester.getCenter(find.text('07:00').first));
     await tester.pump();
     await g.up();
     await tester.pumpAndSettle();

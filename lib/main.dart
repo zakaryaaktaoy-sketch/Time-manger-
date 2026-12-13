@@ -324,8 +324,9 @@ class _DayTimelineState extends State<DayTimeline> {
         children: [
           SizedBox(
             width: 64,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
               children: [
                 Text(clock(i), textDirection: TextDirection.ltr),
                 if (i == 24)
@@ -333,6 +334,7 @@ class _DayTimelineState extends State<DayTimeline> {
                       style: const TextStyle(
                           fontSize: 10, fontWeight: FontWeight.bold)),
               ],
+              ),
             ),
           ),
           Expanded(
