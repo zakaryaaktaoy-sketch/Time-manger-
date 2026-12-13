@@ -36,6 +36,6 @@ jobs:
             "$tools/aapt2" dump badging "$f" > badging.txt
             head -20 badging.txt
           done
-      - run: gh release create "build-${{ github.run_number }}" time-manager-32.apk time-manager-64.apk --target "$GITHUB_SHA" --title "نسخة تجريبية ${{ github.run_number }}" --notes "المرحلة 6: الجدول والقطع. لهاتف Redmi A3 حمّل time-manager-32.apk"
+      - run: gh release create "build-${{ github.run_number }}" time-manager-32.apk time-manager-64.apk --target "$GITHUB_SHA" --title "نسخة تجريبية ${{ github.run_number }}" --notes "المرحلة 6 - الجدول والقطع. لهاتف Redmi A3 حمّل time-manager-32.apk"
         env:
           GH_TOKEN: ${{ github.token }}
