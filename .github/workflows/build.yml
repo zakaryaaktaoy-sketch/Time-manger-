@@ -22,6 +22,8 @@ jobs:
           channel: stable
       - run: flutter create --platforms=android --org com.zakarya --project-name time_manager .
       - run: flutter pub get
+      - run: flutter test
+      - run: sed -i 's/android:label="[^"]*"/android:label="منظم الوقت"/' android/app/src/main/AndroidManifest.xml
       - run: flutter build apk --release --split-per-abi
       - name: Verify APKs
         run: |
@@ -34,6 +36,6 @@ jobs:
             "$tools/aapt2" dump badging "$f" > badging.txt
             head -20 badging.txt
           done
-      - run: gh release create "build-${{ github.run_number }}" time-manager-32.apk time-manager-64.apk --target "$GITHUB_SHA" --title "نسخة تجريبية ${{ github.run_number }}" --notes "Redmi A3 - جرّب time-manager-32.apk أولاً"
+      - run: gh release create "build-${{ github.run_number }}" time-manager-32.apk time-manager-64.apk --target "$GITHUB_SHA" --title "نسخة تجريبية ${{ github.run_number }}" --notes "المرحلة 6: الجدول والقطع. لهاتف Redmi A3 حمّل time-manager-32.apk"
         env:
           GH_TOKEN: ${{ github.token }}
