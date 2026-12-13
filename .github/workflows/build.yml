@@ -1,0 +1,29 @@
+name: Build APK
+
+on:
+  push:
+    branches: [app, main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter create --platforms=android --org com.zakarya --project-name time_manager .
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - run: cp build/app/outputs/flutter-apk/app-release.apk time-manager.apk
+      - run: gh release create "build-${{ github.run_number }}" time-manager.apk --target "$GITHUB_SHA" --title "نسخة تجريبية ${{ github.run_number }}" --notes "حمّل ملف time-manager.apk"
+        env:
+          GH_TOKEN: ${{ github.token }}
